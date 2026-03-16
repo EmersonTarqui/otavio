@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model animais {
+  id                Int                    @id @default(autoincrement())
+  nome              String                 @db.VarChar(100)
+  especie           String                 @db.VarChar(50)
+  porte             String                 @db.VarChar(50)
+  idade_estimada    Int?
+  sexo              String                 @db.VarChar(20)
+  foto              String?                @db.VarChar(255)
+  castrado          Boolean?               @default(false)
+  vacinado          Boolean?               @default(false)
+  fiv_felv_negativo Boolean?
+  status_adocao     animais_status_adocao? @default(DISPONIVEL)
+  criado_em         DateTime               @default(now()) @db.Timestamp(0)
+}
+
+enum animais_status_adocao {
+  DISPONIVEL     @map("Disponível")
+  EM_TRATAMENTO  @map("Em tratamento")
+  ADOTADO        @map("Adotado")
+  LAR_TEMPORARIO @map("Lar Temporário")
+}
